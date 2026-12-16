@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 760 536" fill="none" stroke="#dedee1" stroke-width="1.12" stroke-linejoin="round" stroke-linecap="round">
+  <title>From code to a merge</title>
+  <desc>A code tile sends a pulse through a branching circuit to a slowly turning fan.</desc>
+  <style>
+    .packet {stroke:#5c8dff;stroke-width:5;stroke-dasharray:10 90;stroke-linecap:butt}
+    .led {fill:#5484ff;stroke:#a6c3ff}
+    @media (prefers-reduced-motion:no-preference) {
+      .spin {animation:turn 38s linear infinite}
+      .packet {animation:flow 4s linear infinite}
+      .led {animation:blink 4s ease-in-out infinite}
+      .return {animation:flow 6s linear infinite;stroke-dasharray:6 94}
+    }
+    @keyframes turn {to {transform:rotate(360deg)}}
+    @keyframes flow {from {stroke-dashoffset:10} to {stroke-dashoffset:-90}}
+    @keyframes blink {0%,32%,65%,100% {fill:#2759e0} 46%,54% {fill:#90bcff}}
+  </style>
+  <defs>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#202023"/><stop offset=".8" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="white"/><stop offset=".77" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0.85" y2="1">
+      <stop stop-color="#333336"/><stop offset=".32" stop-color="#101011"/><stop offset=".8" stop-color="#080808"/><stop offset="1" stop-color="#242426"/>
+    </linearGradient>
+    <mask id="dissolve" maskContentUnits="objectBoundingBox">
+      <rect width="1" height="1" fill="url(#fade)" stroke="none"/>
+    </mask>
+    <!-- Reusable isometric plinth, 280 units across. -->
+    <g id="base">
+      <g mask="url(#dissolve)" stroke="#bcbcc1">
+        <path d="M-140 142V0H140V142" fill="url(#shade)"/>
+        <path d="M0 81v142M-134 4v138M134 4v138"/>
+      </g>
+      <path d="M-140 0 0-81 140 0 0 81Z" fill="#0a0a0a"/>
+      <path d="M-119 0 0-69 119 0 0 69Z" stroke="#737377"/>
+      <g fill="#141416">
+        <ellipse rx="3" ry="1.8" cx="-129"/><ellipse rx="3" ry="1.8" cx="129"/>
+        <ellipse rx="3" ry="1.8" cy="75"/><ellipse rx="3" ry="1.8" cy="-75"/>
+      </g>
+    </g>
+    <pattern id="ribs" width="7" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0v36" stroke-width="1.5"/>
+    </pattern>
+    <g id="slot">
+      <path d="M0 0v13m5-13v13m5-13v13m5-13v13m5-13v13m5-13v13m5-13v13m5-13v13m5-13v13m5-13v13m5-13v13m5-13v13m5-13v13"/>
+    </g>
+    <g id="node">
+      <circle r="10" cy="3" fill="#0a0a0a"/>
+      <circle r="10" fill="#0a0a0a" stroke-width="2"/>
+    </g>
+    <g id="hoop" transform="matrix(.866 .5 0 1 0 0)">
+      <circle r="106" fill="#0c0c0d"/>
+      <circle r="102" stroke="#78787d"/>
+    </g>
+    <g id="foil">
+      <path d="M-7-21Q-23-60 7-88Q23-88 34-81Q-4-74-1-22Z" fill="url(#metal)" stroke-width="1"/>
+      <path d="M-5-25Q-16-62 14-86" stroke="#65656a" stroke-width=".8"/>
+    </g>
+    <g id="quarter">
+      <use xlink:href="#foil"/><use xlink:href="#foil" transform="rotate(18)"/>
+      <use xlink:href="#foil" transform="rotate(36)"/><use xlink:href="#foil" transform="rotate(54)"/>
+      <use xlink:href="#foil" transform="rotate(72)"/>
+    </g>
+    <g id="bolt"><circle cy="-97" r="2" fill="#131314"/></g>
+    <path id="wire" d="M314 377C314 496 485 532 542 416"/>
+  </defs>
+
+  <!-- Input terminal -->
+  <use xlink:href="#base" transform="translate(104 134) scale(.675)"/>
+  <g transform="translate(104 121)">
+    <path d="M-70 0v13L0 53l70-40V0" fill="url(#metal)"/>
+    <path d="M-70 0 0-40 70 0 0 40Z" fill="#0a0a0a"/>
+    <path d="M0 40v13"/>
+    <g transform="matrix(.87 .5 -.87 .5 0 0)" stroke-width="3.2">
+      <path d="M-15-12-28 0l13 12M15-12 28 0 15 12M6-19-6 19"/>
+    </g>
+    <path d="M-60 12l11 6" stroke="#598aff" stroke-width="3"/>
+  </g>
+  <g transform="matrix(.866 .5 -.866 .5 151 161)">
+    <rect y="-18" width="180" height="36" fill="#0a0a0a"/>
+    <rect y="-18" width="180" height="36" fill="url(#ribs)"/>
+    <path class="packet" pathLength="100" d="M0 0H180" style="stroke-width:34"/>
+  </g>
+
+  <!-- Merge station -->
+  <use xlink:href="#base" transform="translate(336 268) scale(1.06)"/>
+  <path fill="#0b0b0c" d="M217 249v19l119 69 119-69v-19"/>
+  <path d="M217 249 336 180 455 249 336 318Z" fill="#0e0e0f"/>
+  <path d="M336 318v19M217 258l119 69 119-69" stroke="#85858b"/>
+  <g transform="translate(336 188)">
+    <path d="M-105 0v51q0 5 6 9L-8 113q8 4 16 0l91-53q6-4 6-9V0" fill="url(#metal)"/>
+    <path d="M-8 113V61M8 113V61M-99 60V8M99 60V8" stroke="#7e7e85"/>
+    <path d="M-99-6-9-58q9-5 18 0L99-6q12 6 0 13L9 59q-9 5-18 0L-99 7q-12-7 0-13Z" fill="#0b0b0c"/>
+    <path d="M-91 0 0-52 91 0 0 52Z" stroke="#525256"/>
+    <g transform="matrix(.87 .5 -.87 .5 0 0)">
+      <path d="M-28-32V32M28-32V-12C28 13-28-9-28 32" stroke-width="5"/>
+      <use xlink:href="#node" x="-28" y="-32"/><use xlink:href="#node" x="28" y="-32"/>
+      <use xlink:href="#node" x="-28" y="32"/>
+      <circle class="led" cx="-28" cy="32" r="7"/>
+    </g>
+    <g transform="matrix(1 .577 0 1 -85 29)">
+      <use xlink:href="#slot" stroke="#a4a4a9"/>
+      <path d="M0 26h14m5 0h4" stroke="#578aff" stroke-width="3"/>
+    </g>
+    <path d="M38 95V67l40-23v28" fill="#080808"/>
+  </g>
+  <g transform="matrix(.866 .5 -.866 .5 394 271)">
+    <rect y="-22" width="204" height="44" fill="#0a0a0a"/>
+    <rect y="-18" width="204" height="36" fill="url(#ribs)"/>
+    <path class="packet" style="animation-delay:-2s;stroke-width:32" pathLength="100" d="M0 0H204"/>
+  </g>
+  <g transform="matrix(1 .577 0 1 209 296)">
+    <rect width="82" height="24" rx="2" fill="#09090a" stroke="#77777e"/>
+    <path d="M6 13h14l4-4 5 6 6-12 6 17 5-9 4 2h26" stroke="#568aff"/>
+    <rect x="89" width="20" height="24" rx="2" class="led"/>
+    <path d="M94 12h10m-4-4 4 4-4 4" stroke="#fff"/>
+  </g>
+
+  <!-- Fan and cradle -->
+  <use xlink:href="#base" transform="translate(611 371) scale(.96 .9)"/>
+  <g stroke="#9b9ba0" stroke-width="1.5">
+    <use xlink:href="#wire"/>
+    <path d="M308 374C308 506 491 544 548 423M302 371C302 516 497 556 554 430"/>
+    <path class="return" pathLength="100" d="M548 423C491 544 308 506 308 374" stroke="#6d9aff" stroke-width="2.5"/>
+    <g fill="#0a0a0a">
+      <circle cx="542" cy="416" r="3"/><circle cx="548" cy="423" r="3"/><circle cx="554" cy="430" r="3"/>
+    </g>
+  </g>
+  <path d="M524 362v12l76 44 93-54v-12l-76-44Z" fill="#111112"/>
+  <path d="M524 362l76 44 93-54m-93 54v12"/>
+  <path d="M547 368v-78l130-21v87l-71 41Z" fill="url(#metal)"/>
+  <path d="M606 397v-61m7 49 57-33v-67"/>
+  <use xlink:href="#hoop" x="648" y="213"/>
+  <use xlink:href="#hoop" x="641" y="217"/>
+  <path d="M576 104.6 498 149.6 628 374.4 706 329.4" fill="url(#metal)" stroke="none"/>
+  <path d="M576 104.6 498 149.6M628 374.4 706 329.4"/>
+  <use xlink:href="#hoop" x="624" y="227"/>
+  <path d="M559 114.6 498 149.6 628 374.4 689 339.4" fill="url(#metal)" stroke="none"/>
+  <path d="M559 114.6 498 149.6M628 374.4 689 339.4"/>
+  <path d="M635 160 598 181M649 179l-37 21M708 289l-38 22" stroke="#78787d"/>
+  <g transform="matrix(1 -.577 0 1 669 233)">
+    <rect width="25" height="25" rx="2" fill="#121213"/>
+    <path d="M6 7h13M6 12h13M6 17h6" stroke="#749fff" stroke-width="2"/>
+  </g>
+  <use xlink:href="#hoop" x="580" y="252"/>
+  <use xlink:href="#hoop" x="573" y="256"/>
+  <use xlink:href="#hoop" x="563" y="262"/>
+  <g transform="matrix(.866 .5 0 1 563 262)">
+    <circle r="92" fill="#060606"/><circle r="89" stroke="#737378"/>
+    <use xlink:href="#bolt"/><use xlink:href="#bolt" transform="rotate(45)"/>
+    <use xlink:href="#bolt" transform="rotate(90)"/><use xlink:href="#bolt" transform="rotate(135)"/>
+    <use xlink:href="#bolt" transform="rotate(180)"/><use xlink:href="#bolt" transform="rotate(225)"/>
+    <use xlink:href="#bolt" transform="rotate(270)"/><use xlink:href="#bolt" transform="rotate(315)"/>
+    <g class="spin">
+      <use xlink:href="#quarter"/><use xlink:href="#quarter" transform="rotate(90)"/>
+      <use xlink:href="#quarter" transform="rotate(180)"/><use xlink:href="#quarter" transform="rotate(270)"/>
+    </g>
+    <circle r="24" fill="#0b0b0c"/><circle r="20" stroke="#78787a"/>
+    <circle r="13" class="led"/><circle r="6" fill="#0b0b0c"/>
+  </g>
+</svg>
