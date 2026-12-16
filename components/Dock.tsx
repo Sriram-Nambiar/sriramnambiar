@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   HomeIcon,
@@ -18,7 +18,7 @@ interface DockItemProps {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   external?: boolean;
-  mouseX: number | null;
+  proximity?: number;
 }
 
 function DockItem({
@@ -26,29 +26,13 @@ function DockItem({
   href,
   icon: Icon,
   external,
-  mouseX,
+  proximity = 0,
 }: DockItemProps) {
-  const ref = useRef<HTMLAnchorElement>(null);
   const [isHovered, setIsHovered] = useState(false);
-
-  let scale = 1;
-  let translateY = 0;
-
-  if (mouseX !== null && ref.current) {
-    const rect = ref.current.getBoundingClientRect();
-    const itemCenterX = rect.left + rect.width / 2;
-    const distance = Math.abs(mouseX - itemCenterX);
-    const maxDistance = 90;
-
-    if (distance < maxDistance) {
-      const factor = 1 - distance / maxDistance;
-      scale = 1 + factor * 0.45;
-      translateY = -factor * 6;
-    }
-  }
+  const scale = 1 + proximity * 0.45;
+  const translateY = -proximity * 6;
 
   const linkProps = {
-    ref,
     href,
     target: external ? "_blank" : undefined,
     rel: external ? "noopener noreferrer" : undefined,
@@ -90,10 +74,10 @@ function DockItem({
 
 const navItems = [
   { label: "Home", href: "/", icon: HomeIcon },
-  { label: "About", href: "/#about", icon: UserIcon },
-  { label: "Projects", href: "/#projects", icon: FolderIcon },
-  { label: "Experience", href: "/#experience", icon: BriefcaseIcon },
-  { label: "Skills", href: "/#skills", icon: CodeIcon },
+  { label: "About", href: "/classic#about", icon: UserIcon },
+  { label: "Projects", href: "/classic#projects", icon: FolderIcon },
+  { label: "Experience", href: "/classic#experience", icon: BriefcaseIcon },
+  { label: "Skills", href: "/classic#skills", icon: CodeIcon },
   { label: "Community", href: "/wall", icon: BookOpenIcon },
 ];
 
@@ -113,35 +97,44 @@ const socialItems = [
 ];
 
 export default function Dock() {
-  const [mouseX, setMouseX] = useState<number | null>(null);
+  const [proximity, setProximity] = useState<number[]>([]);
+
+  function handleMouseMove(event: React.MouseEvent<HTMLElement>) {
+    const links = event.currentTarget.querySelectorAll("a");
+    setProximity(Array.from(links, (link) => {
+      const { left, width } = link.getBoundingClientRect();
+      const distance = Math.abs(event.clientX - (left + width / 2));
+      return Math.max(0, 1 - distance / 90);
+    }));
+  }
 
   return (
     <nav
       aria-label="Quick navigation"
-      onMouseMove={(e) => setMouseX(e.clientX)}
-      onMouseLeave={() => setMouseX(null)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setProximity([])}
       className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 sm:gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/90 px-3 py-1.5 shadow-2xl backdrop-blur-md"
     >
-      {navItems.map((item) => (
+      {navItems.map((item, index) => (
         <DockItem
           key={item.label}
           label={item.label}
           href={item.href}
           icon={item.icon}
-          mouseX={mouseX}
+          proximity={proximity[index]}
         />
       ))}
 
       <div className="h-4 w-px bg-zinc-800 mx-1" />
 
-      {socialItems.map((item) => (
+      {socialItems.map((item, index) => (
         <DockItem
           key={item.label}
           label={item.label}
           href={item.href}
           icon={item.icon}
           external={item.external}
-          mouseX={mouseX}
+          proximity={proximity[navItems.length + index]}
         />
       ))}
     </nav>

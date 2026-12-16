@@ -1,0 +1,436 @@
+.page {
+  color-scheme: dark;
+  --line: #29292b;
+  --soft: #acacb2;
+  --blue: #6898ff;
+  --gutter: clamp(24px, 4vw, 74px);
+  background: #0a0a0a;
+  color: #f7f7f8;
+  font: 16px/1.6 "Geist", "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.018em;
+}
+
+.page::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(100deg, #4f83ff, #133590 63%, #385cef);
+}
+
+.page h1, .page h2, .page h3, .page p {
+  margin: 0;
+  font-weight: 400;
+}
+
+.page a:focus-visible, .page summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 6px;
+}
+
+.page svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.frame {
+  width: min(88%, 1480px);
+  margin: auto;
+  border-inline: 1px dashed var(--line);
+}
+
+.page header, .page footer, .hero, .page section {
+  padding-inline: var(--gutter);
+}
+
+.page header, .page footer, .page nav, .brand, .btn, .actions, .role, .contact, .sectionHead, .page summary {
+  display: flex;
+  align-items: center;
+}
+
+.page header, .page footer, .sectionHead {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page header {
+  height: 78px;
+  position: relative;
+}
+
+.page header::after, .hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.brand {
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+
+.brand svg {
+  width: 24px;
+  height: 24px;
+}
+
+.brand span {
+  color: #9e9ea3;
+}
+
+.page nav {
+  gap: clamp(20px, 2.4vw, 48px);
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.page nav a:hover, .page footer a:hover {
+  color: white;
+}
+
+.contact {
+  gap: 9px;
+  border: 1px solid #323235;
+  border-radius: 8px;
+  font-size: 14px;
+  padding: 7px 14px;
+  font-weight: 500;
+}
+
+.contact:hover, .btn:hover {
+  background: #222225;
+}
+
+.contact svg, .sectionHead svg {
+  width: 15px;
+  height: 15px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  align-items: center;
+  min-height: clamp(510px, 75svh, 850px);
+  position: relative;
+  padding-block: clamp(56px, 7vw, 115px);
+}
+
+.role {
+  gap: 9px;
+  color: #b9bac1;
+  font-size: 15px;
+}
+
+.role svg {
+  color: var(--blue);
+}
+
+.page h1 {
+  font-size: clamp(48px, 5.1vw, 86px);
+  letter-spacing: -.066em;
+  line-height: 1.1;
+  margin: 16px 0 22px;
+  font-weight: 450;
+}
+
+.intro {
+  max-width: 25em;
+  width: 95%;
+  color: var(--soft);
+  font-size: clamp(17px, 1.35vw, 22px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.intro strong {
+  font-weight: 450;
+  color: #dfdfe2;
+}
+
+.actions {
+  margin-top: 36px;
+  gap: 14px;
+}
+
+.btn {
+  gap: 12px;
+  justify-content: center;
+  border: 1px solid #353538;
+  padding: 11px 19px;
+  font-weight: 500;
+  font-size: 15px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.primary {
+  background: var(--blue);
+  border-color: transparent;
+  color: #060b16;
+}
+
+.primary:hover {
+  background: #89aeff;
+}
+
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.page section {
+  scroll-margin-top: 20px;
+  padding-block: 60px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.sectionHead {
+  margin-bottom: 30px;
+}
+
+.page h2 {
+  font-size: clamp(27px, 2.4vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -.05em;
+}
+
+.sectionHead a, .page footer {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.sectionHead a {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.page summary {
+  padding-block: 24px;
+  cursor: pointer;
+  list-style: none;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.page summary::-webkit-details-marker {
+  display: none;
+}
+
+.page summary svg:first-child {
+  color: var(--blue);
+}
+
+.page summary svg:last-child {
+  margin-left: auto;
+  color: var(--soft);
+}
+
+.page summary strong {
+  min-width: 20%;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.page summary span, .page section p {
+  color: var(--soft);
+}
+
+.page summary:hover span, .page details[open] span {
+  color: #f0f0f1;
+}
+
+.page details[open] svg:last-child {
+  transform: rotate(45deg);
+}
+
+.page details p {
+  max-width: 670px;
+  margin: 0 0 28px 32px;
+}
+
+.page details p a, .page section a:hover {
+  color: var(--blue);
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 44px;
+}
+
+.projects a {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.page h3 {
+  font-size: 20px;
+  letter-spacing: -.04em;
+  margin-bottom: 8px;
+}
+
+.page h3 svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 5px;
+}
+
+.about p {
+  max-width: 660px;
+  font-size: 18px;
+}
+
+.page footer {
+  padding-block: 30px;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .page a, .page summary svg {
+    transition: color .2s, background .2s, transform .2s;
+  }
+
+}
+
+@media (max-width:930px) {
+  .frame {
+    width: 94%;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .btn {
+    padding: 10px 15px;
+  }
+
+  .intro {
+    font-size: 16px;
+  }
+
+  .page h1 {
+    font-size: 5.7vw;
+  }
+
+}
+
+@media (max-width:740px) {
+  .frame {
+    width: calc(100% - 24px);
+  }
+
+  .page header {
+    height: 67px;
+  }
+
+  .contact {
+    font-size: 13px;
+    padding: 6px 10px;
+    gap: 5px;
+  }
+
+  .page nav {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 56px 24px;
+    gap: 12px;
+  }
+
+  .hero img {
+    width: min(100%, 460px);
+    justify-self: center;
+  }
+
+  .page h1 {
+    font-size: clamp(38px, 11.6vw, 60px);
+    margin: 12px 0 16px;
+  }
+
+  .intro {
+    width: 100%;
+    max-width: 31em;
+  }
+
+  .role {
+    font-size: 14px;
+  }
+
+  .actions {
+    margin-top: 26px;
+    gap: 10px;
+  }
+
+  .page section {
+    padding-block: 38px;
+  }
+
+  .sectionHead {
+    margin-bottom: 24px;
+  }
+
+  .page summary {
+    display: grid;
+    grid-template-columns: 18px auto 18px;
+    gap: 5px 12px;
+    padding-block: 18px;
+  }
+
+  .page summary span {
+    grid-column: 2;
+    font-size: 15px;
+  }
+
+  .page summary svg:last-child {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .page footer {
+    flex-wrap: wrap;
+  }
+
+}
+
+@media(max-width:400px) {
+  .page {
+    --gutter: 16px;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .btn {
+    font-size: 14px;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .sectionHead a {
+    font-size: 13px;
+  }
+
+}
