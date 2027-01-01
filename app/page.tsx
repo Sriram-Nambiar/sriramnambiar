@@ -4,6 +4,13 @@ import { ArrowDown, ArrowUpRight, GitMerge, Plus } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
 import mergeArtwork from "@/mockups/merge.svg";
 import styles from "./page.module.css";
+import { github, linkedin, pageMetadata } from "./site";
+
+export const metadata = pageMetadata(
+  "",
+  "Sriram Nambiar (Sriram S Nambiar) — Open Source Contributor & Developer",
+  "Sriram S Nambiar is a software developer in Bengaluru. Explore his open-source contributions to Kiwix, openZIM and Backstage and his projects ArchFlow and DevBench.",
+);
 
 const contributions = [
   {
@@ -33,7 +40,6 @@ const contributions = [
 ];
 
 const email = "contact@sriramnambiar.dev";
-const github = "https://github.com/Sriram-Nambiar";
 
 export default function Home() {
   return (
@@ -59,7 +65,7 @@ export default function Home() {
           <div className={styles.hero}>
             <div>
               <div className={styles.role}><GitMerge /> Open source contributor</div>
-              <h1>Hi, I’m Sriram.</h1>
+              <h1>Sriram Nambiar</h1>
               <p className={styles.intro}>
                 I work on offline reading and search with <strong>Kiwix</strong> and{" "}
                 <strong>openZIM</strong>, and developer tools with <strong>Backstage</strong>.
@@ -120,6 +126,7 @@ export default function Home() {
           <section id="about" className={styles.about}>
             <div className={styles.sectionHead}><h2>About me</h2></div>
             <p>
+              I’m Sriram S Nambiar, a software developer based in Bengaluru, Karnataka, India.
               Outside of code, I follow Indian aviation. I’m especially interested in
               the Kaveri engine. That’s where the little fan at the top of this page came from.
             </p>
@@ -127,6 +134,8 @@ export default function Home() {
         </main>
         <footer>
           <a href={`mailto:${email}`}>{email}</a>
+          <a href={github} rel="me">GitHub</a>
+          <a href={linkedin} rel="me">LinkedIn</a>
           <Link href="/classic">Classic portfolio</Link>
           <a href="#top">Back to top ↑</a>
         </footer>

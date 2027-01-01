@@ -75,7 +75,7 @@ export default function CommunityWallPage() {
             Community Wall
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Leave a Note on the Wall
+            Leave a Note on Sriram Nambiar’s Wall
           </h1>
           <p className="text-sm sm:text-base text-zinc-400 max-w-md mx-auto leading-relaxed">
             Drop a note, share your thoughts, or just say hello! Anyone can leave a message below.

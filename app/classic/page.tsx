@@ -6,6 +6,13 @@ import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import Dock from "@/components/Dock";
 import RandomAni from "@/components/RandomAni";
+import { pageMetadata } from "../site";
+
+export const metadata = pageMetadata(
+  "/classic",
+  "Sriram Nambiar — Classic Portfolio",
+  "Explore Sriram S Nambiar’s experience, technical skills, projects and GitHub contributions.",
+);
 
 export default function ClassicPortfolio() {
   return (
